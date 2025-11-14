@@ -3,14 +3,18 @@ import React from "react";
 function AddTransactionForm({postTransaction}) {
   function submitForm(e){
     e.preventDefault()
-    const newTransaction = {
-      date: e.target.date.value,
-      description: e.target.description.value,
-      category: e.target.category.value,
-      amount: e.target.amount.value
-    }
-    postTransaction(newTransaction)
+    const form = e.currentTarget;           // <-- this is the <form>
+    const formData = new FormData(form);    // <-- safe way to read inputs by name
 
+    const newTransaction = {
+      date: formData.get("date") || "",
+      description: formData.get("description") || "",
+      category: formData.get("category") || "",
+      amount: formData.get("amount") || "",
+    };
+
+    postTransaction(newTransaction);
+    form.reset();
   }
 
   return (
